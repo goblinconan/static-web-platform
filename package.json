@@ -27,10 +27,12 @@
     "@static-web/shared-config": "0.1.0",
     "eslint": "9.39.5",
     "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-vue": "10.13.0",
     "globals": "17.15.0",
     "prettier": "3.10.2",
     "typescript": "5.9.3",
-    "typescript-eslint": "8.75.0"
+    "typescript-eslint": "8.75.0",
+    "vue-eslint-parser": "10.5.1"
   },
   "prettier": "@static-web/shared-config/prettier"
 }

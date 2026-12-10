@@ -1,7 +1,9 @@
 import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';
+import vue from 'eslint-plugin-vue';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import vueParser from 'vue-eslint-parser';
 
 const DEFAULT_IGNORES = [
   '**/node_modules/**',
@@ -44,6 +46,27 @@ export function createEslintConfig(options = {}) {
           { argsIgnorePattern: '^_', varsIgnorePattern: '^_' },
         ],
         'no-console': ['warn', { allow: ['warn', 'error'] }],
+      },
+    },
+    ...vue.configs['flat/recommended'],
+    {
+      files: ['**/*.vue'],
+      languageOptions: {
+        parser: vueParser,
+        parserOptions: {
+          parser: tseslint.parser,
+          ecmaVersion: 'latest',
+          sourceType: 'module',
+          extraFileExtensions: ['.vue'],
+        },
+        globals: {
+          ...globals.browser,
+        },
+      },
+      rules: {
+        'vue/multi-word-component-names': 'off',
+        // 模板中的变量引用无法被 TS 规则识别，交给 vue/no-unused-vars 处理
+        '@typescript-eslint/no-unused-vars': 'off',
       },
     },
     {

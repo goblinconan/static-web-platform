@@ -1,0 +1,20 @@
+{
+  "name": "@static-web/documentation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "staticWeb": {
+    "output": "docs/.vitepress/dist"
+  },
+  "scripts": {
+    "dev": "vitepress dev docs --host 0.0.0.0 --port 4328",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs --host 0.0.0.0 --port 4328"
+  },
+  "dependencies": {
+    "@static-web/design-tokens": "0.1.0"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  }
+}

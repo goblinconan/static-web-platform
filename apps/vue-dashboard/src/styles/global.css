@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+@import '@static-web/design-tokens/index.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --color-page: var(--sw-bg-page);
+  --color-surface: var(--sw-bg-surface);
+  --color-elevated: var(--sw-bg-elevated);
+  --color-muted: var(--sw-bg-muted);
+  --color-ink: var(--sw-text-primary);
+  --color-subtle: var(--sw-text-secondary);
+  --color-faint: var(--sw-text-muted);
+  --color-line: var(--sw-border);
+  --color-brand: var(--sw-primary);
+  --color-brand-hover: var(--sw-primary-hover);
+  --color-brand-soft: var(--sw-primary-soft);
+  --color-success: var(--sw-success);
+  --color-warning: var(--sw-warning);
+  --color-danger: var(--sw-danger);
+  --font-sans: var(--sw-font-sans);
+  --font-mono: var(--sw-font-mono);
+  --radius-sm: var(--sw-radius-sm);
+  --radius-md: var(--sw-radius-md);
+  --radius-lg: var(--sw-radius-lg);
+  --shadow-card: var(--sw-shadow-sm);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--sw-border);
+  }
+
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sw-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Element Plus 主题桥接：组件库跟随项目语义变量 */
+  :root {
+    --el-color-primary: var(--sw-primary);
+    --el-color-primary-light-3: color-mix(in srgb, var(--sw-primary) 70%, var(--sw-bg-surface));
+    --el-color-primary-light-5: color-mix(in srgb, var(--sw-primary) 50%, var(--sw-bg-surface));
+    --el-color-primary-light-7: color-mix(in srgb, var(--sw-primary) 30%, var(--sw-bg-surface));
+    --el-color-primary-light-8: color-mix(in srgb, var(--sw-primary) 20%, var(--sw-bg-surface));
+    --el-color-primary-light-9: color-mix(in srgb, var(--sw-primary) 10%, var(--sw-bg-surface));
+    --el-color-primary-dark-2: color-mix(in srgb, var(--sw-primary) 80%, black);
+
+    --el-bg-color: var(--sw-bg-surface);
+    --el-bg-color-page: var(--sw-bg-page);
+    --el-bg-color-overlay: var(--sw-bg-elevated);
+    --el-fill-color-blank: var(--sw-bg-surface);
+    --el-fill-color-light: var(--sw-bg-muted);
+
+    --el-text-color-primary: var(--sw-text-primary);
+    --el-text-color-regular: var(--sw-text-secondary);
+    --el-text-color-secondary: var(--sw-text-muted);
+    --el-text-color-placeholder: var(--sw-text-muted);
+
+    --el-border-color: var(--sw-border);
+    --el-border-color-light: var(--sw-border);
+    --el-border-color-lighter: var(--sw-border);
+    --el-border-color-extra-light: var(--sw-border);
+  }
+
+  .el-menu {
+    --el-menu-bg-color: transparent;
+    --el-menu-text-color: var(--sw-text-secondary);
+    --el-menu-active-color: var(--sw-primary);
+    --el-menu-hover-bg-color: var(--sw-bg-muted);
+    --el-menu-item-height: 44px;
+  }
+
+  .el-menu-item {
+    border-radius: var(--sw-radius-md);
+    margin-bottom: 4px;
+  }
+
+  .el-card {
+    --el-card-border-color: var(--sw-border);
+    border-radius: var(--sw-radius-lg);
+  }
+}
