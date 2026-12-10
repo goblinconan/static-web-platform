@@ -1,0 +1,126 @@
+---
+import Icon from '../components/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title="联系我们" description="预约星澜科技产品演示或数字化咨询，30 分钟线上沟通，获取可执行的下一步建议。">
+  <section class="border-b border-line bg-surface">
+    <div class="container-page py-16 lg:py-20">
+      <p class="eyebrow">联系我们</p>
+      <h1 class="mt-4 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">从一次沟通开始</h1>
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-subtle">
+        填写下面的信息，我们会在一个工作日内与你联系。也可以直接通过邮箱或电话找到我们。
+      </p>
+    </div>
+  </section>
+
+  <section class="container-page grid gap-10 py-20 lg:grid-cols-[1fr_1.2fr]">
+    <div class="space-y-4">
+      <div class="card flex items-start gap-4 p-6">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand">
+          <Icon name="mail" class="h-5 w-5" />
+        </span>
+        <div>
+          <p class="text-sm font-semibold text-ink">邮箱</p>
+          <a class="mt-1 block text-sm text-subtle hover:text-brand" href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
+        </div>
+      </div>
+      <div class="card flex items-start gap-4 p-6">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand">
+          <Icon name="phone" class="h-5 w-5" />
+        </span>
+        <div>
+          <p class="text-sm font-semibold text-ink">电话</p>
+          <p class="mt-1 text-sm text-subtle">{site.phone}</p>
+        </div>
+      </div>
+      <div class="card flex items-start gap-4 p-6">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand">
+          <Icon name="map-pin" class="h-5 w-5" />
+        </span>
+        <div>
+          <p class="text-sm font-semibold text-ink">地址</p>
+          <p class="mt-1 text-sm text-subtle">{site.address}</p>
+        </div>
+      </div>
+      <p class="rounded-md border border-line bg-muted/60 p-4 text-xs leading-relaxed text-faint">
+        说明：本站为纯静态网站模板，表单仅做前端校验与交互演示，不会向服务器提交数据。
+      </p>
+    </div>
+
+    <form id="contact-form" class="card p-6 sm:p-8" novalidate>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label class="mb-2 block text-sm font-medium text-ink" for="name">姓名</label>
+          <input class="field" id="name" name="name" type="text" autocomplete="name" placeholder="请输入姓名" required />
+        </div>
+        <div>
+          <label class="mb-2 block text-sm font-medium text-ink" for="company">公司</label>
+          <input class="field" id="company" name="company" type="text" autocomplete="organization" placeholder="请输入公司名称" />
+        </div>
+        <div>
+          <label class="mb-2 block text-sm font-medium text-ink" for="email">邮箱</label>
+          <input class="field" id="email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required />
+        </div>
+        <div>
+          <label class="mb-2 block text-sm font-medium text-ink" for="phone">电话</label>
+          <input class="field" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="选填" />
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <label class="mb-2 block text-sm font-medium text-ink" for="message">需求描述</label>
+        <textarea
+          class="field min-h-32 resize-y"
+          id="message"
+          name="message"
+          rows="4"
+          placeholder="简单描述当前业务问题或希望了解的内容"
+          required></textarea>
+      </div>
+
+      <label class="mt-5 flex items-start gap-2.5 text-xs leading-relaxed text-subtle">
+        <input class="mt-0.5 h-4 w-4 rounded border-line text-brand focus:ring-brand" type="checkbox" required />
+        <span>我已阅读并同意信息仅用于本次沟通，不会用于其他用途。</span>
+      </label>
+
+      <p id="form-error" class="mt-4 hidden rounded-md bg-danger/10 px-4 py-3 text-sm text-danger" role="alert"></p>
+      <p id="form-success" class="mt-4 hidden rounded-md bg-success/10 px-4 py-3 text-sm text-success" role="status">
+        提交成功（演示）。我们会尽快与你联系。
+      </p>
+
+      <button class="btn btn-primary mt-6 w-full sm:w-auto" type="submit">提交需求</button>
+    </form>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('contact-form');
+    const errorBox = document.getElementById('form-error');
+    const successBox = document.getElementById('form-success');
+    if (!form || !errorBox || !successBox) return;
+
+    const showError = (message) => {
+      errorBox.textContent = message;
+      errorBox.classList.remove('hidden');
+      successBox.classList.add('hidden');
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        showError('请完整填写姓名、邮箱、需求描述，并勾选同意项。');
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+      successBox.classList.remove('hidden');
+      form.reset();
+    });
+  })();
+</script>

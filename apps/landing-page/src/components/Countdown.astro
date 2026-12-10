@@ -1,0 +1,72 @@
+---
+import { event } from '../data/event';
+---
+
+<div class="grid grid-cols-4 gap-2 sm:gap-3" id="countdown" data-start={event.startAt}>
+  {
+    [
+      { unit: 'days', label: '天' },
+      { unit: 'hours', label: '时' },
+      { unit: 'minutes', label: '分' },
+      { unit: 'seconds', label: '秒' },
+    ].map((item) => (
+      <div class="rounded-md border border-white/15 bg-white/10 py-2.5 text-center backdrop-blur">
+        <p class="font-mono text-2xl font-semibold text-white tabular-nums sm:text-3xl" data-unit={item.unit}>
+          00
+        </p>
+        <p class="mt-1 text-xs text-white/60">{item.label}</p>
+      </div>
+    ))
+  }
+</div>
+
+<p id="countdown-status" class="mt-3 hidden text-sm text-white/70">活动已结束，感谢关注。</p>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById('countdown');
+    const status = document.getElementById('countdown-status');
+    if (!root) return;
+
+    const target = new Date(root.dataset.start || '').getTime();
+    const units = {
+      days: root.querySelector('[data-unit="days"]'),
+      hours: root.querySelector('[data-unit="hours"]'),
+      minutes: root.querySelector('[data-unit="minutes"]'),
+      seconds: root.querySelector('[data-unit="seconds"]'),
+    };
+
+    const pad = (value) => String(value).padStart(2, '0');
+
+    const tick = () => {
+      const diff = target - Date.now();
+
+      if (Number.isNaN(target) || diff <= 0) {
+        Object.values(units).forEach((element) => {
+          if (element) element.textContent = '00';
+        });
+        root.classList.add('hidden');
+        if (status) status.classList.remove('hidden');
+        return false;
+      }
+
+      const seconds = Math.floor(diff / 1000);
+      const days = Math.floor(seconds / 86400);
+      const hours = Math.floor((seconds % 86400) / 3600);
+      const minutes = Math.floor((seconds % 3600) / 60);
+      const remainingSeconds = seconds % 60;
+
+      if (units.days) units.days.textContent = pad(days);
+      if (units.hours) units.hours.textContent = pad(hours);
+      if (units.minutes) units.minutes.textContent = pad(minutes);
+      if (units.seconds) units.seconds.textContent = pad(remainingSeconds);
+      return true;
+    };
+
+    if (tick()) {
+      const timer = setInterval(() => {
+        if (!tick()) clearInterval(timer);
+      }, 1000);
+    }
+  })();
+</script>

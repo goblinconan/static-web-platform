@@ -1,0 +1,25 @@
+---
+import { profile } from '../data/profile';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line bg-surface">
+  <div class="container-page flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+    <div>
+      <p class="text-sm font-semibold text-ink">{profile.name} · {profile.roles.join(' / ')}</p>
+      <p class="mt-1 text-xs text-faint">© {year} · 本站由 Astro 构建，纯静态部署</p>
+    </div>
+    <div class="flex items-center gap-4 text-sm text-subtle">
+      <a class="inline-flex items-center gap-1.5 hover:text-brand" href={`mailto:${profile.email}`}>
+        <Icon name="mail" class="h-4 w-4" />
+        邮箱
+      </a>
+      <a class="inline-flex items-center gap-1.5 hover:text-brand" href={profile.github} target="_blank" rel="noreferrer">
+        <Icon name="github" class="h-4 w-4" />
+        GitHub
+      </a>
+    </div>
+  </div>
+</footer>

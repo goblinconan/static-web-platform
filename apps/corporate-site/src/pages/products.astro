@@ -1,0 +1,83 @@
+---
+import Icon from '../components/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { products } from '../data/site';
+
+const scenarios: Record<string, string> = {
+  factory: '多工厂协同、产线数字化改造、质量追溯体系建设',
+  database: '经营分析口径统一、跨系统数据整合、指标体系治理',
+  cloud: '容器化改造、全链路可观测性、基础设施成本优化',
+  bot: '售前咨询、售后工单分流、知识库与人工坐席协同',
+};
+---
+
+<BaseLayout
+  title="产品与方案"
+  description="星澜科技提供智能制造平台、数据中台、云原生运维与智能客服四类解决方案，覆盖企业数字化转型的核心场景。"
+>
+  <section class="border-b border-line bg-surface">
+    <div class="container-page py-16 lg:py-20">
+      <p class="eyebrow">产品与方案</p>
+      <h1 class="mt-4 max-w-3xl text-4xl leading-tight font-semibold tracking-tight text-ink sm:text-5xl">
+        从业务问题出发，而不是从技术清单出发
+      </h1>
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-subtle sm:text-lg">
+        四个核心方案可以独立交付，也可以组合成完整的企业数字化架构。每个方案都包含明确的实施路径与验收标准。
+      </p>
+    </div>
+  </section>
+
+  <section class="container-page space-y-6 py-20">
+    {
+      products.map((product, index) => (
+        <article class="card grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.2fr_1fr]">
+          <div>
+            <div class="flex items-center gap-3">
+              <span class="flex h-11 w-11 items-center justify-center rounded-md bg-brand-soft text-brand">
+                <Icon name={product.icon} class="h-5 w-5" />
+              </span>
+              <span class="text-xs font-medium tracking-[0.2em] text-faint uppercase">
+                0{index + 1}
+              </span>
+            </div>
+            <h2 class="mt-5 text-2xl font-semibold text-ink">{product.title}</h2>
+            <p class="mt-3 text-base leading-relaxed text-subtle">{product.summary}</p>
+            <div class="mt-6">
+              <p class="text-xs font-semibold tracking-[0.15em] text-faint uppercase">适用场景</p>
+              <p class="mt-2 text-sm leading-relaxed text-subtle">{scenarios[product.icon]}</p>
+            </div>
+          </div>
+
+          <div class="rounded-md bg-muted/60 p-5 sm:p-6">
+            <p class="text-sm font-semibold text-ink">核心能力</p>
+            <ul class="mt-4 space-y-3">
+              {product.points.map((point) => (
+                <li class="flex items-start gap-2.5 text-sm text-subtle">
+                  <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-success" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+            <a
+              class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:text-brand-hover"
+              href="/contact"
+            >
+              获取方案说明
+              <Icon name="arrow-right" class="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="border-t border-line bg-surface">
+    <div class="container-page flex flex-col items-center gap-5 py-16 text-center">
+      <h2 class="text-2xl font-semibold text-ink sm:text-3xl">不确定从哪里开始？</h2>
+      <p class="max-w-xl text-sm leading-relaxed text-subtle">
+        告诉我们当前最紧迫的业务问题，我们会给出优先级建议与阶段性实施路径。
+      </p>
+      <a class="btn btn-primary" href="/contact">预约方案沟通</a>
+    </div>
+  </section>
+</BaseLayout>

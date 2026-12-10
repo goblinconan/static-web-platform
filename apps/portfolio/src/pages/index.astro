@@ -1,0 +1,234 @@
+---
+import Icon from '../components/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { experience, profile, projects, skills } from '../data/profile';
+
+const categories = ['全部', '产品设计', '前端开发', '数据可视化'] as const;
+const stats = [
+  { value: '6 年', label: '设计与交付经验' },
+  { value: '20+', label: '完整项目' },
+  { value: '3', label: '行业深耕' },
+];
+---
+
+<BaseLayout>
+  <section class="border-b border-line">
+    <div class="container-page grid items-center gap-10 py-16 lg:grid-cols-[1.4fr_1fr] lg:py-24">
+      <div>
+        <p class="eyebrow">{profile.availability}</p>
+        <h1 class="mt-4 text-4xl leading-tight font-semibold tracking-tight text-ink sm:text-5xl">
+          {profile.name}
+        </h1>
+        <p class="mt-2 text-lg font-medium text-brand">{profile.roles.join(' · ')}</p>
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-subtle">{profile.intro}</p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-faint">
+          <span class="inline-flex items-center gap-1.5">
+            <Icon name="map-pin" class="h-4 w-4 text-brand" />
+            {profile.location}
+          </span>
+          <a class="inline-flex items-center gap-1.5 hover:text-brand" href={`mailto:${profile.email}`}>
+            <Icon name="mail" class="h-4 w-4 text-brand" />
+            {profile.email}
+          </a>
+        </div>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a class="btn btn-primary" href="#projects">
+            查看项目
+            <Icon name="arrow-up-right" class="h-4 w-4" />
+          </a>
+          <a class="btn btn-secondary" href={`mailto:${profile.email}`}>聊聊合作</a>
+        </div>
+
+        <dl class="mt-10 flex flex-wrap gap-x-10 gap-y-4">
+          {
+            stats.map((stat) => (
+              <div>
+                <dt class="text-xs text-faint">{stat.label}</dt>
+                <dd class="mt-1 text-2xl font-semibold text-ink">{stat.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-sm">
+        <div class="card overflow-hidden">
+          <div class="relative flex h-64 items-end bg-gradient-to-br from-[#1d4ed8] via-[#2563eb] to-[#38bdf8] p-6">
+            <div class="absolute top-5 right-5 h-20 w-20 rounded-full bg-white/15 blur-xl" aria-hidden="true"></div>
+            <div class="absolute top-10 left-8 h-10 w-10 rounded-full border border-white/30" aria-hidden="true"></div>
+            <p class="relative text-5xl font-semibold tracking-tight text-white/95">{profile.name.slice(0, 1)}</p>
+          </div>
+          <div class="p-6">
+            <p class="text-sm font-semibold text-ink">设计 + 工程</p>
+            <p class="mt-2 text-sm leading-relaxed text-subtle">
+              从研究、原型到前端实现，减少设计与开发之间的损耗。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="scroll-mt-24">
+    <div class="container-page py-20">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="eyebrow">项目</p>
+          <h2 class="section-title mt-3">选出的六个案例</h2>
+          <p class="section-lead">覆盖企业工具、数据产品与移动端场景，每个项目都包含问题、过程与结果。</p>
+        </div>
+        <p id="project-count" class="text-sm text-faint" aria-live="polite">共 {projects.length} 个项目</p>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="按类别筛选项目">
+        {
+          categories.map((category, index) => (
+            <button
+              type="button"
+              class:list={['chip', index === 0 && 'chip-active']}
+              data-filter={category}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+            >
+              {category}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2">
+        {
+          projects.map((project) => (
+            <article class="card group flex h-full flex-col overflow-hidden" data-project-card data-category={project.category}>
+              <div class:list={['relative flex h-44 items-end bg-gradient-to-br p-5', project.gradient]}>
+                <span class="absolute top-4 right-5 text-xs font-medium text-white/70">{project.year}</span>
+                <div class="absolute -top-8 -right-6 h-28 w-28 rounded-full bg-white/10" aria-hidden="true" />
+                <span class="relative rounded-full bg-black/20 px-2.5 py-1 text-xs text-white backdrop-blur">
+                  {project.category}
+                </span>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <h3 class="text-lg font-semibold text-ink">
+                  <a class="transition-colors hover:text-brand" href={`/projects/${project.slug}`}>
+                    {project.title}
+                  </a>
+                </h3>
+                <p class="mt-2 flex-1 text-sm leading-relaxed text-subtle">{project.summary}</p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  {project.stack.map((item) => (
+                    <span class="rounded-full bg-muted px-2.5 py-1 text-xs text-subtle">{item}</span>
+                  ))}
+                </div>
+                <a
+                  class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:text-brand-hover"
+                  href={`/projects/${project.slug}`}
+                >
+                  查看案例
+                  <Icon name="arrow-up-right" class="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <p id="project-empty" class="mt-8 hidden text-sm text-faint">该类别下暂无项目。</p>
+    </div>
+  </section>
+
+  <section id="skills" class="scroll-mt-24 border-y border-line bg-surface">
+    <div class="container-page py-20">
+      <p class="eyebrow">技能</p>
+      <h2 class="section-title mt-3">能独立完成从想法到上线</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {
+          skills.map((group) => (
+            <article class="card h-full p-6">
+              <h3 class="text-base font-semibold text-ink">{group.title}</h3>
+              <ul class="mt-4 flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li class="rounded-full bg-muted px-3 py-1.5 text-sm text-subtle">{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="scroll-mt-24">
+    <div class="container-page py-20">
+      <p class="eyebrow">经历</p>
+      <h2 class="section-title mt-3">这些年的工作轨迹</h2>
+      <ol class="mt-10 space-y-0 border-l border-line pl-6">
+        {
+          experience.map((item) => (
+            <li class="relative pb-10 last:pb-0">
+              <span class="absolute top-1.5 -left-[31px] h-2.5 w-2.5 rounded-full bg-brand" aria-hidden="true" />
+              <p class="text-xs font-semibold tracking-wide text-brand">{item.period}</p>
+              <h3 class="mt-1.5 text-base font-semibold text-ink">
+                {item.company} · {item.role}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-subtle">{item.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="scroll-mt-24 border-t border-line bg-surface">
+    <div class="container-page py-20 text-center">
+      <p class="eyebrow">联系</p>
+      <h2 class="section-title mt-3">有想法？直接写信给我</h2>
+      <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-subtle">
+        无论是产品设计、前端实现还是设计系统咨询，都欢迎聊聊。通常会在 1 个工作日内回复。
+      </p>
+      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+          <Icon name="mail" class="h-4 w-4" />
+          {profile.email}
+        </a>
+        <a class="btn btn-secondary" href={profile.github} target="_blank" rel="noreferrer">
+          <Icon name="github" class="h-4 w-4" />
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const buttons = Array.from(document.querySelectorAll('[data-filter]'));
+    const cards = Array.from(document.querySelectorAll('[data-project-card]'));
+    const count = document.getElementById('project-count');
+    const empty = document.getElementById('project-empty');
+    if (buttons.length === 0) return;
+
+    const applyFilter = (category) => {
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const matched = category === '全部' || card.dataset.category === category;
+        card.classList.toggle('hidden', !matched);
+        if (matched) visible += 1;
+      });
+
+      if (count) count.textContent = `共 ${visible} 个项目`;
+      if (empty) empty.classList.toggle('hidden', visible > 0);
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((item) => {
+          const active = item === button;
+          item.classList.toggle('chip-active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        applyFilter(button.dataset.filter || '全部');
+      });
+    });
+  })();
+</script>

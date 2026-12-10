@@ -1,0 +1,104 @@
+---
+import Icon from '../components/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { advantages, stats } from '../data/site';
+
+const timeline = [
+  { year: '2014', title: '公司成立', description: '在上海成立，聚焦企业信息化咨询与系统集成。' },
+  { year: '2018', title: '数据中台发布', description: '推出第一代数据中台产品，服务首批制造行业客户。' },
+  { year: '2022', title: '云原生能力成型', description: '建立云原生运维与可观测性交付体系，覆盖多行业客户。' },
+  { year: '2026', title: '智能制造 3.0', description: '发布智能制造平台 3.0，形成“咨询 + 产品 + 运营”的完整服务体系。' },
+];
+---
+
+<BaseLayout
+  title="关于我们"
+  description="星澜科技成立于 2014 年，专注企业数字化转型，提供咨询、产品与持续运营服务，服务超过 300 家企业客户。"
+>
+  <section class="border-b border-line bg-surface">
+    <div class="container-page py-16 lg:py-20">
+      <p class="eyebrow">关于星澜</p>
+      <h1 class="mt-4 max-w-3xl text-4xl leading-tight font-semibold tracking-tight text-ink sm:text-5xl">
+        用工程能力，把数字化变成可持续的业务能力
+      </h1>
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-subtle sm:text-lg">
+        我们是一支由业务顾问、产品经理与工程师组成的团队，擅长在复杂业务环境中找到可落地的切入口，并以稳定的交付节奏推进。
+      </p>
+    </div>
+  </section>
+
+  <section class="container-page py-20">
+    <div class="grid gap-12 lg:grid-cols-[1.1fr_1fr]">
+      <div class="prose-static">
+        <h2 class="!mt-0 text-xl font-semibold text-ink">我们的故事</h2>
+        <p>
+          2014 年，几位来自制造业与互联网的从业者发现，大量企业的数字化项目停留在“系统上线”这一步，业务并没有真正因此改变。星澜科技由此成立，希望把工程思维与业务理解结合起来。
+        </p>
+        <p>
+          十多年来，我们服务了制造、零售、能源与互联网等行业的 300 多家客户。项目规模从单一系统改造，到覆盖多工厂、多组织的一体化平台，但方法始终一致：先明确业务目标，再设计技术路径。
+        </p>
+        <p>
+          我们不做一次性的项目交付。上线只是开始，后续的运营、优化与能力转移，才是数字化真正产生复利的部分。
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        {
+          stats.map((stat) => (
+            <div class="card flex flex-col justify-center p-6">
+              <p class="text-3xl font-semibold text-brand">{stat.value}</p>
+              <p class="mt-2 text-sm text-subtle">{stat.label}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-surface">
+    <div class="container-page py-20">
+      <p class="eyebrow">我们的原则</p>
+      <h2 class="section-title mt-3">三件始终坚持的事</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {
+          advantages.map((item, index) => (
+            <article class="card p-6">
+              <span class="text-sm font-semibold text-brand">0{index + 1}</span>
+              <h3 class="mt-3 text-lg font-semibold text-ink">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-subtle">{item.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-20">
+    <p class="eyebrow">发展历程</p>
+    <h2 class="section-title mt-3">持续积累，稳步向前</h2>
+    <ol class="mt-10 space-y-0 border-l border-line pl-6">
+      {
+        timeline.map((item) => (
+          <li class="relative pb-10 last:pb-0">
+            <span class="absolute top-1.5 -left-[31px] h-2.5 w-2.5 rounded-full bg-brand" aria-hidden="true" />
+            <p class="text-sm font-semibold text-brand">{item.year}</p>
+            <h3 class="mt-1 text-lg font-semibold text-ink">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-subtle">{item.description}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="border-t border-line bg-surface">
+    <div class="container-page flex flex-col items-center gap-5 py-16 text-center">
+      <h2 class="text-2xl font-semibold text-ink sm:text-3xl">想进一步了解我们的交付方式？</h2>
+      <p class="max-w-xl text-sm leading-relaxed text-subtle">
+        欢迎预约一次线上沟通，我们会结合你的业务阶段，给出具体的实施建议与风险提示。
+      </p>
+      <a class="btn btn-primary" href="/contact">
+        联系我们
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+    </div>
+  </section>
+</BaseLayout>

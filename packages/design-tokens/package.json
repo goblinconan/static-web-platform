@@ -8,6 +8,7 @@
   ],
   "exports": {
     ".": "./src/index.css",
+    "./index.css": "./src/index.css",
     "./colors": "./src/colors.css",
     "./typography": "./src/typography.css",
     "./spacing": "./src/spacing.css",

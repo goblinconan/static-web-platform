@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+@import '@static-web/design-tokens/index.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --color-page: var(--sw-bg-page);
+  --color-surface: var(--sw-bg-surface);
+  --color-elevated: var(--sw-bg-elevated);
+  --color-muted: var(--sw-bg-muted);
+  --color-ink: var(--sw-text-primary);
+  --color-subtle: var(--sw-text-secondary);
+  --color-faint: var(--sw-text-muted);
+  --color-line: var(--sw-border);
+  --color-brand: var(--sw-primary);
+  --color-brand-hover: var(--sw-primary-hover);
+  --color-brand-soft: var(--sw-primary-soft);
+  --color-success: var(--sw-success);
+  --color-warning: var(--sw-warning);
+  --color-danger: var(--sw-danger);
+  --font-sans: var(--sw-font-sans);
+  --font-mono: var(--sw-font-mono);
+  --radius-sm: var(--sw-radius-sm);
+  --radius-md: var(--sw-radius-md);
+  --radius-lg: var(--sw-radius-lg);
+  --shadow-card: var(--sw-shadow-md);
+  --shadow-float: var(--sw-shadow-lg);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    background: var(--sw-primary-soft);
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[var(--sw-container-lg)] px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-medium transition-colors;
+  }
+
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-hover;
+  }
+
+  .btn-secondary {
+    @apply border border-line bg-surface text-ink hover:bg-muted;
+  }
+
+  .card {
+    @apply rounded-lg border border-line bg-surface shadow-card;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold tracking-[0.2em] text-brand uppercase;
+  }
+
+  .section-title {
+    @apply text-2xl font-semibold tracking-tight text-ink sm:text-3xl;
+  }
+
+  .section-lead {
+    @apply mt-3 max-w-2xl text-base leading-relaxed text-subtle;
+  }
+
+  .chip {
+    @apply rounded-full border border-line px-3 py-1.5 text-sm text-subtle transition-colors hover:border-brand hover:text-brand;
+  }
+
+  .chip-active {
+    @apply border-brand bg-brand-soft text-brand;
+  }
+}

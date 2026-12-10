@@ -1,0 +1,47 @@
+---
+import Icon from '../../components/Icon.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { news } from '../../data/news';
+
+export function getStaticPaths() {
+  return news.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const dateFormatter = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'long' });
+---
+
+<BaseLayout title={post.title} description={post.excerpt}>
+  <article class="container-page py-16 lg:py-20">
+    <a class="inline-flex items-center gap-1.5 text-sm text-subtle transition-colors hover:text-brand" href="/news">
+      <Icon name="arrow-right" class="h-3.5 w-3.5 rotate-180" />
+      返回新闻列表
+    </a>
+
+    <header class="mt-8 max-w-3xl">
+      <div class="flex items-center gap-3 text-xs">
+        <span class="rounded-full bg-brand-soft px-2.5 py-1 font-medium text-brand">{post.category}</span>
+        <time class="text-faint" datetime={post.date}>{dateFormatter.format(new Date(post.date))}</time>
+      </div>
+      <h1 class="mt-5 text-3xl leading-tight font-semibold tracking-tight text-ink sm:text-4xl">
+        {post.title}
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-subtle">{post.excerpt}</p>
+    </header>
+
+    <div class="prose-static mt-10 max-w-3xl">
+      {post.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+
+    <div class="mt-16 max-w-3xl rounded-lg border border-line bg-surface p-6 sm:p-8">
+      <h2 class="text-lg font-semibold text-ink">想了解更多落地细节？</h2>
+      <p class="mt-2 text-sm leading-relaxed text-subtle">
+        欢迎预约一次线上沟通，我们会结合你的业务场景分享相关实践经验。
+      </p>
+      <a class="btn btn-primary mt-5" href="/contact">预约沟通</a>
+    </div>
+  </article>
+</BaseLayout>

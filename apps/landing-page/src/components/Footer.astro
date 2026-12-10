@@ -1,0 +1,51 @@
+---
+import { event } from '../data/event';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line bg-surface">
+  <div class="container-page grid gap-10 py-12 md:grid-cols-[1.3fr_1fr_1fr]">
+    <div>
+      <p class="text-base font-semibold text-ink">{event.name}</p>
+      <p class="mt-3 max-w-sm text-sm leading-relaxed text-subtle">{event.slogan}</p>
+      <p class="mt-4 text-xs text-faint">{event.dateLabel}</p>
+    </div>
+
+    <div>
+      <p class="text-sm font-semibold text-ink">活动信息</p>
+      <ul class="mt-4 space-y-2.5 text-sm text-subtle">
+        <li class="flex items-start gap-2.5">
+          <Icon name="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+          <span>{event.venue}</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <Icon name="clock" class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+          <span>{event.dateLabel}</span>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="text-sm font-semibold text-ink">联系我们</p>
+      <ul class="mt-4 space-y-2.5 text-sm text-subtle">
+        <li class="flex items-start gap-2.5">
+          <Icon name="mail" class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+          <a class="hover:text-brand" href={`mailto:${event.email}`}>{event.email}</a>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <Icon name="phone" class="mt-0.5 h-4 w-4 shrink-0 text-brand" />
+          <span>{event.phone}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <div class="container-page flex flex-col gap-2 py-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {event.name}. 保留所有权利。</p>
+      <p>本活动页面为 Astro 纯静态模板示例。</p>
+    </div>
+  </div>
+</footer>

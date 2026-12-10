@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1120" />
+      <stop offset="1" stop-color="#1d4ed8" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="1000" cy="140" r="240" fill="#0ea5e9" opacity="0.18" />
+  <text x="90" y="250" fill="#93c5fd" font-family="Inter, sans-serif" font-size="28">
+    2027 年度企业技术峰会
+  </text>
+  <text x="90" y="340" fill="#ffffff" font-family="Inter, sans-serif" font-size="68" font-weight="700">
+    星澜数字化峰会
+  </text>
+  <text x="90" y="410" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="30">
+    从数据到智能：企业增长的新引擎
+  </text>
+</svg>

@@ -1,0 +1,236 @@
+---
+import Icon from '../components/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { news } from '../data/news';
+import { advantages, products, stats, testimonials } from '../data/site';
+
+const latestNews = news.slice(0, 3);
+const dateFormatter = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'long' });
+
+const chartBars = [42, 58, 46, 72, 64, 86, 78];
+---
+
+<BaseLayout description="星澜科技提供智能制造、数据中台、云原生运维与智能客服解决方案，12 年行业经验，服务 300+ 企业客户。">
+  <section class="relative overflow-hidden border-b border-line">
+    <div
+      class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_10%,var(--sw-primary-soft),transparent_45%)]"
+    >
+    </div>
+    <div class="container-page grid items-center gap-12 py-20 lg:grid-cols-[1.1fr_1fr] lg:py-28">
+      <div>
+        <p class="eyebrow">企业数字化解决方案</p>
+        <h1 class="mt-4 text-4xl leading-tight font-semibold tracking-tight text-ink sm:text-5xl">
+          让企业数字化<br class="hidden sm:block" />落地更稳、更快
+        </h1>
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-subtle sm:text-lg">
+          从业务诊断到系统建设，再到持续运营，星澜科技帮助制造、零售与互联网企业把数字化真正落到业务结果上。
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a class="btn btn-primary" href="/contact">
+            预约 1 对 1 咨询
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+          <a class="btn btn-secondary" href="/products">查看产品与方案</a>
+        </div>
+        <dl class="mt-10 grid max-w-lg grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+          {
+            stats.map((stat) => (
+              <div>
+                <dt class="text-xs text-faint">{stat.label}</dt>
+                <dd class="mt-1 text-xl font-semibold text-ink">{stat.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="relative">
+        <div class="card p-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-ink">运营驾驶舱</p>
+              <p class="mt-1 text-xs text-faint">最近 7 天 · 模拟数据</p>
+            </div>
+            <span class="rounded-full bg-success/10 px-3 py-1 text-xs font-medium text-success">
+              +18.6%
+            </span>
+          </div>
+          <div class="mt-6 flex h-36 items-end gap-2" aria-hidden="true">
+            {
+              chartBars.map((height) => (
+                <div class="flex-1 rounded-t-sm bg-brand/15" style={`height: ${height}%`}>
+                  <div
+                    class="w-full rounded-t-sm bg-brand transition-[height]"
+                    style={`height: ${Math.round(height * 0.72)}%; margin-top: ${100 - Math.round(height * 0.72)}%`}
+                  />
+                </div>
+              ))
+            }
+          </div>
+          <div class="mt-5 grid grid-cols-3 gap-3 border-t border-line pt-5">
+            <div>
+              <p class="text-xs text-faint">订单达成</p>
+              <p class="mt-1 text-lg font-semibold text-ink">92.4%</p>
+            </div>
+            <div>
+              <p class="text-xs text-faint">设备在线</p>
+              <p class="mt-1 text-lg font-semibold text-ink">1,286</p>
+            </div>
+            <div>
+              <p class="text-xs text-faint">异常工单</p>
+              <p class="mt-1 text-lg font-semibold text-ink">7</p>
+            </div>
+          </div>
+          <div class="mt-5 flex items-center justify-between text-xs">
+            <span class="text-faint">数据同步延迟</span>
+            <span class="font-medium text-success">1.2s · 正常</span>
+          </div>
+          <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-muted">
+            <div class="h-full w-[86%] rounded-full bg-success"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-20">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="eyebrow">产品与方案</p>
+        <h2 class="section-title mt-3">围绕业务场景的四个核心能力</h2>
+        <p class="section-lead">不做大而全的平台堆砌，每个方案都从可验证的业务价值出发。</p>
+      </div>
+      <a class="btn btn-secondary shrink-0" href="/products">查看全部方案</a>
+    </div>
+
+    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        products.map((product) => (
+          <article class="card flex h-full flex-col p-6">
+            <span class="flex h-11 w-11 items-center justify-center rounded-md bg-brand-soft text-brand">
+              <Icon name={product.icon} class="h-5 w-5" />
+            </span>
+            <h3 class="mt-5 text-lg font-semibold text-ink">{product.title}</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-subtle">{product.summary}</p>
+            <ul class="mt-5 space-y-2 border-t border-line pt-5">
+              {product.points.map((point) => (
+                <li class="flex items-start gap-2 text-sm text-subtle">
+                  <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-success" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-surface">
+    <div class="container-page grid gap-12 py-20 lg:grid-cols-[1fr_1.1fr]">
+      <div>
+        <p class="eyebrow">为什么选择星澜</p>
+        <h2 class="section-title mt-3">把复杂留给我们，把确定性交给业务</h2>
+        <p class="section-lead">
+          我们相信数字化不是一次性的系统交付，而是持续改进的过程。稳定的方法论与透明的协作方式，是长期合作的基础。
+        </p>
+        <a class="btn btn-primary mt-8" href="/about">了解我们的团队</a>
+      </div>
+      <div class="grid gap-4">
+        {
+          advantages.map((item, index) => (
+            <div class="card flex gap-5 p-6">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-soft text-sm font-semibold text-brand">
+                0{index + 1}
+              </span>
+              <div>
+                <h3 class="text-base font-semibold text-ink">{item.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-subtle">{item.description}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-20">
+    <div class="text-center">
+      <p class="eyebrow">客户声音</p>
+      <h2 class="section-title mt-3">来自一线业务团队的真实反馈</h2>
+    </div>
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {
+        testimonials.map((item) => (
+          <figure class="card flex h-full flex-col p-6">
+            <div class="text-2xl leading-none text-brand" aria-hidden="true">
+              “
+            </div>
+            <blockquote class="mt-3 flex-1 text-sm leading-relaxed text-subtle">{item.quote}</blockquote>
+            <figcaption class="mt-5 border-t border-line pt-4 text-xs text-faint">
+              {item.author}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-surface">
+    <div class="container-page py-20">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="eyebrow">新闻动态</p>
+          <h2 class="section-title mt-3">产品进展与行业实践</h2>
+        </div>
+        <a class="btn btn-secondary shrink-0" href="/news">全部新闻</a>
+      </div>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {
+          latestNews.map((post) => (
+            <article class="card flex h-full flex-col p-6">
+              <div class="flex items-center gap-3 text-xs">
+                <span class="rounded-full bg-brand-soft px-2.5 py-1 font-medium text-brand">
+                  {post.category}
+                </span>
+                <time class="text-faint" datetime={post.date}>
+                  {dateFormatter.format(new Date(post.date))}
+                </time>
+              </div>
+              <h3 class="mt-4 text-base font-semibold text-ink">
+                <a class="transition-colors hover:text-brand" href={`/news/${post.slug}`}>
+                  {post.title}
+                </a>
+              </h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-subtle">{post.excerpt}</p>
+              <a
+                class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:text-brand-hover"
+                href={`/news/${post.slug}`}
+              >
+                阅读全文
+                <Icon name="arrow-right" class="h-3.5 w-3.5" />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container-page py-20">
+    <div class="relative overflow-hidden rounded-lg bg-gradient-to-br from-[#1d4ed8] to-[#0f172a] px-6 py-14 text-center sm:px-12">
+      <div class="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-white/10 blur-2xl" aria-hidden="true">
+      </div>
+      <h2 class="text-3xl font-semibold tracking-tight text-white sm:text-4xl">从一次业务诊断开始</h2>
+      <p class="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
+        30 分钟线上沟通，梳理当前系统现状与业务目标，给出可执行的下一步建议。无需任何前期投入。
+      </p>
+      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <a class="btn bg-white text-[#0f172a] hover:bg-white/90" href="/contact">预约免费诊断</a>
+        <a class="btn border border-white/30 text-white hover:bg-white/10" href={`mailto:hello@example.com`}>
+          发送邮件
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
