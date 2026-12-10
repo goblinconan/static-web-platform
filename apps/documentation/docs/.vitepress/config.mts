@@ -18,6 +18,7 @@ export default defineConfig({
       { text: '应用模板', link: '/guide/templates' },
       { text: '设计令牌', link: '/guide/design-tokens' },
       { text: '部署', link: '/guide/deployment' },
+      { text: '验收报告', link: '/report/acceptance' },
     ],
     sidebar: {
       '/guide/': [
