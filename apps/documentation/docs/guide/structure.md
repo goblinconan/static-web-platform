@@ -11,6 +11,7 @@ static-web-platform/
 │   ├── data-demo/         # React + ECharts 数据 Demo
 │   ├── vue-dashboard/     # Vue + Element Plus 内部运营台
 │   └── documentation/     # VitePress 平台文档站
+├── e2e/                   # Playwright 配置与端到端用例
 ├── packages/
 │   ├── design-tokens/     # 颜色、字体、间距、语义主题变量
 │   ├── shared-config/     # ESLint、Prettier、TypeScript 基础配置
@@ -19,7 +20,8 @@ static-web-platform/
 ├── scripts/
 │   ├── build-all.mjs      # 批量构建所有应用
 │   ├── typecheck-all.mjs  # 批量执行类型检查
-│   └── validate-static.mjs# 构建产物静态校验
+│   └── validate-static.mjs# 构建产物、链接与体积预算校验
+├── vitest.config.ts       # Vitest 单元测试配置
 └── package.json           # Workspaces 与根级脚本
 ```
 

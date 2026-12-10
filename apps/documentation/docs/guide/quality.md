@@ -43,10 +43,21 @@ npm run validate
 - 是否包含私钥、云厂商密钥等敏感信息
 - 是否引用 `localhost` 绝对地址
 - 是否生成 Source Map
+- HTML 中的本地资源与内部链接是否都能找到对应文件
+- JS、CSS 单文件与产物体积是否超出预算
 
-VitePress 产物通过各应用 `package.json` 的 `staticWeb.output` 字段声明，默认值为 `dist`。
+VitePress 产物通过各应用 `package.json` 的 `staticWeb.output` 字段声明，默认值为 `dist`。体积预算通过 `staticWeb.budgets` 覆盖默认值，例如数据 Demo 允许更大的 ECharts 主包。
 
-## 5. 浏览器验收
+## 5. 自动化测试
+
+```bash
+npm test
+npm run test:e2e
+```
+
+单元测试使用 Vitest，端到端测试使用 Playwright。测试范围、目录约定与新增用例的方法见 [测试体系](/guide/testing)。
+
+## 6. 浏览器验收
 
 仅通过 Linux 下的命令检查不足以证明页面可用。每个站点都需要在 Windows 浏览器中完成真实验收：
 

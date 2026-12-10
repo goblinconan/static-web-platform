@@ -34,6 +34,7 @@ export default defineConfig({
           items: [
             { text: '设计令牌', link: '/guide/design-tokens' },
             { text: '质量门禁', link: '/guide/quality' },
+            { text: '测试体系', link: '/guide/testing' },
             { text: '构建与部署', link: '/guide/deployment' },
           ],
         },

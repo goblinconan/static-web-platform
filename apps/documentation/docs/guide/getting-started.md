@@ -47,14 +47,16 @@ npm run dev -w @static-web/documentation
 | `npm run lint`         | 全仓 ESLint 检查，包含 `.vue` 单文件组件 |
 | `npm run format:check` | Prettier 格式校验                        |
 | `npm run typecheck`    | 各工作区类型检查                         |
+| `npm test`             | 运行 Vitest 单元测试                     |
+| `npm run test:e2e`     | 运行 Playwright 端到端测试               |
 | `npm run build`        | 按应用依次构建                           |
-| `npm run validate`     | 校验构建产物是否可安全发布               |
+| `npm run validate`     | 校验构建产物、链接与体积预算             |
 
 ## 推荐工作流
 
 1. 在应用目录内开发并自测
-2. 运行 `npm run lint && npm run typecheck`
-3. 运行 `npm run build && npm run validate`
+2. 运行 `npm run lint && npm run typecheck && npm test`
+3. 运行 `npm run build && npm run validate && npm run test:e2e`
 4. 在 Windows 浏览器完成桌面端与移动端验收
 5. 提交代码，等待部署流水线发布
 

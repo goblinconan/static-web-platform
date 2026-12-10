@@ -3,6 +3,7 @@ import { Plus, RefreshLeft, Search } from '@element-plus/icons-vue';
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from 'element-plus';
 import { computed, nextTick, reactive, ref, watch } from 'vue';
 import { ORDER_STATUS_META, type Order, type OrderChannel, type OrderStatus } from '../data/orders';
+import { filterOrders, paginateOrders } from '../lib/orders';
 import { useOrdersStore } from '../stores/orders';
 import { useSettingsStore } from '../stores/settings';
 
@@ -20,20 +21,10 @@ const statusOptions = (Object.keys(ORDER_STATUS_META) as OrderStatus[]).map((val
 }));
 
 const filtered = computed(() =>
-  orders.items.filter((order) => {
-    const text = keyword.value.trim();
-    const keywordHit =
-      text.length === 0 ||
-      order.customer.includes(text) ||
-      order.id.toUpperCase().includes(text.toUpperCase());
-    const statusHit = status.value === 'all' || order.status === status.value;
-    return keywordHit && statusHit;
-  }),
+  filterOrders(orders.items, { keyword: keyword.value, status: status.value }),
 );
 
-const paged = computed(() =>
-  filtered.value.slice((page.value - 1) * pageSize.value, page.value * pageSize.value),
-);
+const paged = computed(() => paginateOrders(filtered.value, page.value, pageSize.value));
 
 const maxPage = computed(() => Math.max(1, Math.ceil(filtered.value.length / pageSize.value)));
 
@@ -170,13 +161,13 @@ function statusMeta(value: OrderStatus) {
         <el-table-column prop="customer" label="客户" min-width="110" />
         <el-table-column label="金额" width="120" align="right">
           <template #default="{ row }">
-            <span class="tabular-nums">¥{{ row.amount.toLocaleString('zh-CN') }}</span>
+            <span class="tabular-nums">¥{{ (row as Order).amount.toLocaleString('zh-CN') }}</span>
           </template>
         </el-table-column>
         <el-table-column label="状态" width="100">
           <template #default="{ row }">
-            <el-tag :type="statusMeta(row.status).type" size="small" effect="light">
-              {{ statusMeta(row.status).label }}
+            <el-tag :type="statusMeta((row as Order).status).type" size="small" effect="light">
+              {{ statusMeta((row as Order).status).label }}
             </el-tag>
           </template>
         </el-table-column>
@@ -189,7 +180,7 @@ function statusMeta(value: OrderStatus) {
               link
               type="primary"
               size="small"
-              @click="shipOrder(row)"
+              @click="shipOrder(row as Order)"
             >
               发货
             </el-button>
@@ -198,11 +189,13 @@ function statusMeta(value: OrderStatus) {
               link
               type="success"
               size="small"
-              @click="completeOrder(row)"
+              @click="completeOrder(row as Order)"
             >
               完成
             </el-button>
-            <el-button link type="danger" size="small" @click="removeOrder(row)">删除</el-button>
+            <el-button link type="danger" size="small" @click="removeOrder(row as Order)">
+              删除
+            </el-button>
           </template>
         </el-table-column>
       </el-table>

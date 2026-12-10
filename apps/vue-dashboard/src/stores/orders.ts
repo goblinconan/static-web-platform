@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia';
 import { createMockOrders, type Order, type OrderStatus } from '../data/orders';
+import { countByStatus } from '../lib/orders';
 
 let sequence = 0;
 
@@ -15,7 +16,7 @@ export const useOrdersStore = defineStore('orders', {
     items: createMockOrders(),
   }),
   getters: {
-    pendingCount: (state) => state.items.filter((item) => item.status === 'paid').length,
+    pendingCount: (state) => countByStatus(state.items, 'paid'),
   },
   actions: {
     create(payload: {

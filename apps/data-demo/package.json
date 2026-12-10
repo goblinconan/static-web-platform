@@ -3,6 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "staticWeb": {
+    "budgets": {
+      "totalBytes": 1300000,
+      "jsBytes": 1000000
+    }
+  },
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 4326",
     "build": "tsc --noEmit && vite build",
