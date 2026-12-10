@@ -1,0 +1,17 @@
+{
+  "name": "@static-web/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "src"
+  ],
+  "exports": {
+    ".": "./src/index.css",
+    "./colors": "./src/colors.css",
+    "./typography": "./src/typography.css",
+    "./spacing": "./src/spacing.css",
+    "./radius": "./src/radius.css",
+    "./themes": "./src/themes.css"
+  }
+}

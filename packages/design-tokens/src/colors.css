@@ -1,0 +1,22 @@
+/* 基础调色板：只存放原始色值，业务样式统一使用 themes.css 中的语义变量 */
+:root {
+  --sw-blue-50: #eff6ff;
+  --sw-blue-100: #dbeafe;
+  --sw-blue-500: #3b82f6;
+  --sw-blue-600: #2563eb;
+  --sw-blue-700: #1d4ed8;
+
+  --sw-slate-50: #f8fafc;
+  --sw-slate-100: #f1f5f9;
+  --sw-slate-200: #e2e8f0;
+  --sw-slate-400: #94a3b8;
+  --sw-slate-500: #64748b;
+  --sw-slate-700: #334155;
+  --sw-slate-900: #0f172a;
+
+  --sw-white: #ffffff;
+
+  --sw-green-600: #16a34a;
+  --sw-amber-500: #f59e0b;
+  --sw-red-600: #dc2626;
+}

@@ -1,0 +1,4 @@
+{
+  "extends": "@static-web/shared-config/tsconfig.base.json",
+  "include": ["src"]
+}

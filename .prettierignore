@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+.vitepress/cache
+.vitepress/dist
+artifacts
+coverage
+playwright-report
+test-results
+package-lock.json

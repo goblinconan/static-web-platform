@@ -1,0 +1,48 @@
+@import './colors.css';
+@import './typography.css';
+@import './spacing.css';
+@import './radius.css';
+
+/* 语义化主题变量：应用只使用这一层，切换主题时修改 data-theme 即可 */
+:root {
+  color-scheme: light;
+
+  --sw-bg-page: var(--sw-slate-50);
+  --sw-bg-surface: var(--sw-white);
+  --sw-bg-elevated: var(--sw-white);
+  --sw-bg-muted: var(--sw-slate-100);
+
+  --sw-text-primary: var(--sw-slate-900);
+  --sw-text-secondary: var(--sw-slate-700);
+  --sw-text-muted: var(--sw-slate-500);
+
+  --sw-border: var(--sw-slate-200);
+
+  --sw-primary: var(--sw-blue-600);
+  --sw-primary-hover: var(--sw-blue-700);
+  --sw-primary-soft: var(--sw-blue-50);
+  --sw-success: var(--sw-green-600);
+  --sw-warning: var(--sw-amber-500);
+  --sw-danger: var(--sw-red-600);
+  --sw-focus-ring: var(--sw-blue-500);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --sw-bg-page: #0b1120;
+  --sw-bg-surface: var(--sw-slate-900);
+  --sw-bg-elevated: var(--sw-slate-700);
+  --sw-bg-muted: #1e293b;
+
+  --sw-text-primary: #f8fafc;
+  --sw-text-secondary: #cbd5e1;
+  --sw-text-muted: var(--sw-slate-400);
+
+  --sw-border: #334155;
+
+  --sw-primary: var(--sw-blue-500);
+  --sw-primary-hover: #60a5fa;
+  --sw-primary-soft: rgba(37, 99, 235, 0.16);
+  --sw-focus-ring: #60a5fa;
+}
