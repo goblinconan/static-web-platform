@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import '@static-web/design-tokens/index.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --color-page: var(--sw-bg-page);
+  --color-surface: var(--sw-bg-surface);
+  --color-elevated: var(--sw-bg-elevated);
+  --color-muted: var(--sw-bg-muted);
+  --color-ink: var(--sw-text-primary);
+  --color-subtle: var(--sw-text-secondary);
+  --color-faint: var(--sw-text-muted);
+  --color-line: var(--sw-border);
+  --color-brand: var(--sw-primary);
+  --color-brand-hover: var(--sw-primary-hover);
+  --color-brand-soft: var(--sw-primary-soft);
+  --color-success: var(--sw-success);
+  --color-warning: var(--sw-warning);
+  --color-danger: var(--sw-danger);
+  --font-sans: var(--sw-font-sans);
+  --font-mono: var(--sw-font-mono);
+  --radius-sm: var(--sw-radius-sm);
+  --radius-md: var(--sw-radius-md);
+  --radius-lg: var(--sw-radius-lg);
+  --shadow-card: var(--sw-shadow-sm);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--sw-border);
+  }
+
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sw-focus-ring);
+    outline-offset: 2px;
+  }
+}
